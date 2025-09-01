@@ -14,16 +14,16 @@ export default function LandingMudanzas() {
   // ✦ Ajusta estos datos de negocio
   const BRAND = "DS & M | Portes y Mudanzas"; // Nombre comercial
   const CITY = "Lucena"; // Ámbito principal
-  const TEL = "+34 651 371 985"; // Teléfono de contacto visible
-  const TEL_LINK = "+34651371985"; // Teléfono con prefijo país sin espacios
-  const WHATS = "34651371985"; // Número para WhatsApp (sin +)
+  const TEL = "+34 625 531 654"; // Teléfono de contacto visible
+  const TEL_LINK = "+34625531654"; // Teléfono con prefijo país sin espacios
+  const WHATS = "34625531654"; // Número para WhatsApp (sin +)
   const EMAIL = "dsymmudanzas@gmail.com"; // Email de contacto
 
   useEffect(() => {
     document.title = `${BRAND} · Mudanzas rápidas y seguras en ${CITY}`;
     const metaDesc = document.querySelector('meta[name="description"]') || document.createElement("meta");
     metaDesc.name = "description";
-    metaDesc.content = `${BRAND} ofrece mudanzas locales en ${CITY}: presupuesto en 1 hora, precio cerrado, personal profesional y seguro de mercancía.`;
+    metaDesc.content = `${BRAND} ofrece mudanzas locales en ${CITY}: presupuesto en 24 horas, precio cerrado, personal profesional y seguro de mercancía.`;
     document.head.appendChild(metaDesc);
 
     // JSON-LD LocalBusiness básico (SEO)
@@ -232,10 +232,10 @@ function Hero({ brand, city, tel, telLink, whats }) {
             <ShieldIcon className="w-3.5 h-3.5" /> Seguro básico incluido
           </p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight">
-            {brand}: mudanzas rápidas y seguras en {city}
+            {brand}: mudanzas rápidas y seguras
           </h1>
           <p className="mt-4 text-slate-600 text-lg max-w-xl">
-            Presupuesto en 1 hora. Precio cerrado. Equipo profesional con materiales de protección. Disponibles fines de semana.
+            Presupuesto en 24 horas. Precio cerrado. Equipo profesional. Disponibilidad, <b>fines de semana</b>.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <a href="#contacto" className="inline-flex justify-center items-center gap-2 rounded-xl bg-blue-600 text-white px-5 py-3 font-medium hover:bg-blue-700">
@@ -247,7 +247,6 @@ function Hero({ brand, city, tel, telLink, whats }) {
           </div>
           <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600">
             <li className="flex items-center gap-2"><CheckIcon className="w-4 h-4" /> Presupuesto sin compromiso</li>
-            <li className="flex items-center gap-2"><CheckIcon className="w-4 h-4" /> Montaje y desmontaje</li>
             <li className="flex items-center gap-2"><CheckIcon className="w-4 h-4" /> Materiales incluidos</li>
             <li className="flex items-center gap-2"><CheckIcon className="w-4 h-4" /> Cubre ciudad y alrededores</li>
           </ul>
@@ -263,7 +262,7 @@ function Hero({ brand, city, tel, telLink, whats }) {
           </div>
           <div className="absolute -bottom-5 -left-5 bg-white shadow-lg rounded-xl border border-slate-200 p-3 text-sm">
             <div className="flex items-center gap-3">
-              <ClockIcon className="w-4 h-4" /> Respuesta media: <strong> <span className="ml-1">&lt; 1 hora</span></strong>
+              <ClockIcon className="w-4 h-4" /> Respuesta media: <strong> <span className="ml-1">&lt; 24 horas</span></strong>
             </div>
           </div>
         </div>
@@ -299,19 +298,9 @@ function TrustBar() {
 function Benefits() {
   const benefits = [
     {
-      title: "Presupuesto en 1 hora",
+      title: "Presupuesto en 24 horas",
       desc: "Nos cuentas origen/destino y volumen aproximado y te enviamos un precio claro sin letra pequeña.",
       icon: BoltIcon,
-    },
-    {
-      title: "Materiales incluidos",
-      desc: "Mantas, film, cajas y protección de colchones para que todo llegue perfecto.",
-      icon: ShieldIcon,
-    },
-    {
-      title: "Montaje y desmontaje",
-      desc: "Armarios, camas y muebles. Llevamos herramientas y dejamos todo colocado.",
-      icon: WrenchIcon,
     },
   ];
   return (
@@ -358,8 +347,8 @@ function Services() {
 // Pricing teaser
 function Pricing() {
   const plans = [
-    { name: "Mini", price: "desde 79€", features: ["Furgón + 1 operario", "2 horas", "Ideal trasteros"], tag: "Popular" },
-    { name: "Piso", price: "desde 249€", features: ["Equipo 2-3 operarios", "Protección completa", "Montaje incluido"], tag: "Mejor relación" },
+    { name: "Mini", price: "desde 79€", features: ["Furgón + 1 operario"], tag: "Popular" },
+    { name: "Piso", price: "desde 249€", features: ["Equipo 2-3 operarios"], tag: "Mejor relación" },
     { name: "Oficina", price: "a medida", features: ["Visita previa", "Planificación", "Seguro ampliado"], tag: "B2B" },
   ];
   return (
@@ -402,7 +391,7 @@ function Coverage({ city }) {
     <section id="zonas" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="bg-white rounded-2xl border border-slate-200 p-6">
         <h2 className="text-2xl font-bold">Zona de servicio en {city}</h2>
-        <p className="mt-2 text-slate-600 text-sm">Trabajamos en toda la ciudad y alrededores. Para largas distancias, pide presupuesto sin compromiso.</p>
+        <p className="mt-2 text-slate-600 text-sm">Trabajamos en Córdoba y alrededores. Para largas distancias, pide presupuesto sin compromiso.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {zonas.map((z) => (
             <span key={z} className="text-xs bg-slate-100 border border-slate-200 text-slate-700 px-2 py-1 rounded-full">{z}</span>
@@ -471,7 +460,7 @@ function Contact({ onSubmit, sending, sent, email }) {
 
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm text-emerald-700 border border-emerald-200">
             <ClockIcon className="w-4 h-4" />
-            Respuesta media &lt; 1 hora
+            Respuesta media &lt; 24 horas
           </div>
 
           <ul className="mt-6 space-y-2 text-sm text-slate-700">
